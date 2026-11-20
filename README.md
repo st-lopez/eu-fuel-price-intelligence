@@ -29,3 +29,15 @@ MVP: Eurosuper 95 and automotive diesel, national observations, both tax bases; 
 - Local DAG smoke/backfill and fixture end-to-end tests pass; report outputs and EXPLAIN ANALYZE evidence are recorded.
 
 See [architecture](docs/architecture.md), [data sources](docs/data-sources.md) and [development log](docs/development-log.md). Source attribution: European Union, European Commission, DG Energy, Weekly Oil Bulletin (linked in data sources). Code licence decision deferred until release review.
+
+## Day 1 quick start (PowerShell)
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/inspect_workbook.py tests/fixtures/synthetic_prices.xlsx
+```
+
+See [environment](docs/environment.md) and [data contract](docs/data-contract.md). No database, credentials or Docker needed yet. Fixture prices are invented; do not use them as market data.
