@@ -10,3 +10,10 @@
 
 - P01-D01-C4: package and six baseline smoke cases. Python 3.13.5 on Linux; isolated venv populated from exact preinstalled distributions (network unavailable, not a fresh PyPI installation). `pip check` passed; `pytest -q` 6 passed; ignore checks passed. Windows installation and actual source parsing not verified.
 - Day 1 generated/tested locally; no user GitHub commits confirmed. Next: confirm real workbook layout and implement download, parsing, normalisation, quarantine.
+
+## Day 2 — development batch (generated; user has not confirmed applying commits)
+
+- User reported six local Day 1 commits and later a push; remote current state has not been independently inspected. Day 2 patches target **Day 1 final-tree contents**, not commit SHAs; check patch compatibility before applying.
+- P01-D02-C1: approved-source HTTPS downloader with retryable HTTP errors, network retries, streaming cap, SHA-256, ZIP checks and atomic replace. No external download successfully executed in build environment. Offline fake-HTTP tests only.
+- Dependency decision: Python stdlib `urllib` and `hashlib`, avoiding new packages and any paid service.
+- P01-D02-C2: read-only XLSX parsing of the *verified synthetic layout only*, retaining provenance, native date types, original units and all nonblank candidates; reject unknown workbook layouts rather than guessing.
