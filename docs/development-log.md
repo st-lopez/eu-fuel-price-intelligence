@@ -17,3 +17,4 @@
 - P01-D02-C1: approved-source HTTPS downloader with retryable HTTP errors, network retries, streaming cap, SHA-256, ZIP checks and atomic replace. No external download successfully executed in build environment. Offline fake-HTTP tests only.
 - Dependency decision: Python stdlib `urllib` and `hashlib`, avoiding new packages and any paid service.
 - P01-D02-C2: read-only XLSX parsing of the *verified synthetic layout only*, retaining provenance, native date types, original units and all nonblank candidates; reject unknown workbook layouts rather than guessing.
+- P01-D02-C3: explicit mappings for EU27 country codes plus a historical GB alias, two MVP fuel products, two volume-price units; Decimal conversion, strict calendar dates and stable canonical keys. Actual historical country coverage remains unverified.
