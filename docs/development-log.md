@@ -18,3 +18,6 @@
 - Dependency decision: Python stdlib `urllib` and `hashlib`, avoiding new packages and any paid service.
 - P01-D02-C2: read-only XLSX parsing of the *verified synthetic layout only*, retaining provenance, native date types, original units and all nonblank candidates; reject unknown workbook layouts rather than guessing.
 - P01-D02-C3: explicit mappings for EU27 country codes plus a historical GB alias, two MVP fuel products, two volume-price units; Decimal conversion, strict calendar dates and stable canonical keys. Actual historical country coverage remains unverified.
+- P01-D02-C4: classify every nonblank candidate, fail closed on unknown types, output atomic JSONL quarantine, reconcile synthetic counts (14 = 8 + 5 + 1), test duplicate business keys and exercise fixture CLI. No persistence/upsert/DAG yet.
+- Live EC workbook source verification: official page and downloadable URL found; attempt to fetch workbook bytes from build environment failed due network restrictions. Cannot verify source sheets or run live parser; `--profile official` deliberately errors until verified. Correctness gate carried forward, not silently considered complete.
+- Tests run in Linux Python 3.13.5 with pinned packages already installed in environment. See packaged validation evidence. Windows test and user's remote Git state not independently verified.
